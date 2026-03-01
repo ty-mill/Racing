@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kart Sprint</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="hud">
+    <div class="title">Kart Sprint</div>
+    <div class="hint">W/S or ↑/↓: throttle • A/D or ←/→: steer • Shift: drift • Space: item • R: reset</div>
+    <div id="stats"></div>
+  </div>
+  <div id="hud-right">
+    <canvas id="minimap" width="180" height="180"></canvas>
+    <div id="hud-meta">
+      <div id="race-info"></div>
+      <div id="timer"></div>
+      <div id="item"></div>
+      <div id="standings"></div>
+    </div>
+  </div>
+  <div id="overlay">
+    <div id="countdown"></div>
+    <div id="result"></div>
+    <div id="lap-flash"></div>
+  </div>
+  <div id="speedo">
+    <div class="speedo-dial">
+      <div id="speedo-needle"></div>
+      <div class="speedo-center"></div>
+    </div>
+    <div id="speedo-value">0 mph</div>
+  </div>
+  <canvas id="game"></canvas>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

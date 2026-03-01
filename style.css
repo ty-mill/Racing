@@ -1,0 +1,262 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Space+Grotesk:wght@400;600;700&display=swap");
+
+:root {
+  --bg: #0b1016;
+  --hud: #f8f2e4;
+  --accent: #ffd56a;
+  --accent-2: #ff6b6b;
+  --accent-3: #7ee0a1;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --panel: rgba(34, 26, 18, 0.85);
+  --panel-border: rgba(255, 255, 255, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Space Grotesk", "Avenir Next", system-ui, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(900px 600px at 10% 0%, rgba(255, 196, 110, 0.35), transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgba(255, 122, 90, 0.2), transparent 55%),
+    linear-gradient(140deg, #2b1d12 0%, #20170f 60%, #140f0a 100%);
+  overflow: hidden;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  color: var(--hud);
+  z-index: 10;
+  background: linear-gradient(120deg, rgba(36, 26, 18, 0.92), rgba(44, 30, 18, 0.55));
+  border: 1px solid var(--panel-border);
+  padding: 16px 20px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+}
+
+#hud .title {
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+#hud .hint {
+  font-size: 0.85rem;
+  opacity: 0.78;
+  margin-bottom: 8px;
+}
+
+#stats {
+  display: none;
+}
+
+#hud-meta {
+  display: grid;
+  gap: 4px;
+}
+
+#hud-right {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 10;
+  display: grid;
+  gap: 12px;
+  color: var(--hud);
+  background: linear-gradient(120deg, rgba(36, 26, 18, 0.92), rgba(44, 30, 18, 0.55));
+  border: 1px solid var(--panel-border);
+  padding: 14px;
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+  min-width: 200px;
+}
+
+#minimap {
+  width: 180px;
+  height: 180px;
+  border-radius: 14px;
+  background: rgba(15, 12, 10, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+#timer,
+#race-info,
+#item,
+#standings {
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+#race-info {
+  color: var(--accent-3);
+  font-weight: 600;
+}
+
+#item {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+#standings {
+  color: var(--accent-3);
+  line-height: 1.35;
+}
+
+#overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  z-index: 9;
+  pointer-events: none;
+}
+
+#countdown {
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  letter-spacing: 0.18em;
+  color: var(--hud);
+  text-shadow: 0 12px 40px var(--shadow);
+}
+
+#result {
+  position: absolute;
+  bottom: 16vh;
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-shadow: 0 10px 30px var(--shadow);
+}
+
+#lap-flash {
+  position: absolute;
+  left: 24px;
+  bottom: 22px;
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  letter-spacing: 0.18em;
+  color: var(--hud);
+  text-shadow: 0 12px 40px var(--shadow);
+  text-transform: uppercase;
+}
+
+#speedo {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 10;
+  width: 160px;
+  padding: 12px 12px 10px;
+  border-radius: 16px;
+  background: linear-gradient(120deg, rgba(36, 26, 18, 0.9), rgba(44, 30, 18, 0.5));
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+}
+
+.speedo-dial {
+  position: relative;
+  width: 136px;
+  height: 76px;
+  margin: 0 auto 4px;
+  border-top-left-radius: 140px;
+  border-top-right-radius: 140px;
+  border: 3px solid rgba(255, 213, 106, 0.8);
+  border-bottom: 0;
+  background: radial-gradient(90% 80% at 50% 100%, rgba(255, 213, 106, 0.15), transparent 75%);
+}
+
+#speedo-needle {
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 3px;
+  height: 62px;
+  transform-origin: 50% calc(100% - 2px);
+  transform: translateX(-50%) rotate(-130deg);
+  background: linear-gradient(180deg, #ff7d6b 0%, #ffd56a 100%);
+  border-radius: 3px;
+}
+
+.speedo-center {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #ffd56a;
+}
+
+#speedo-value {
+  text-align: center;
+  font-family: "Barlow Condensed", "Space Grotesk", sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+@media (max-width: 720px) {
+  #hud {
+    top: 12px;
+    left: 12px;
+    right: 12px;
+    padding: 12px 14px;
+  }
+  #hud .title {
+    font-size: 0.9rem;
+  }
+  #hud .hint,
+  #stats,
+  #race-info,
+  #timer,
+  #item,
+  #standings {
+    font-size: 0.75rem;
+  }
+  #hud-right {
+    top: auto;
+    bottom: 12px;
+    right: 12px;
+    left: 12px;
+    min-width: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #minimap {
+    width: 100%;
+    height: 140px;
+  }
+  #speedo {
+    right: 12px;
+    bottom: 12px;
+    width: 132px;
+    padding: 10px;
+  }
+  .speedo-dial {
+    width: 110px;
+    height: 62px;
+  }
+  #speedo-needle {
+    height: 50px;
+  }
+}
